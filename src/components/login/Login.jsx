@@ -41,7 +41,7 @@ const formik = useFormik({
       values.email === "admin@gmail.com" &&
       values.password === "123"
     ) {
-      console.log("Inicio de sesión exitoso");
+      console.log("Inicio de sesión exitoso, todo listo");
       console.info("Correo y contraseña correctos, bienvenido admin.")
     } else {
       console.error(
