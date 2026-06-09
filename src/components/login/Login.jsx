@@ -19,21 +19,37 @@ const Login = ({ darkMode }) => {
     handleMouseLeaveVerDetalle,
   } = useHoverButtons(false);
 
-  const formik = useFormik({
-    initialValues: {
-      email: "",
-      password: "",
-    },
 
-    validationSchema: Yup.object({
-      email: Yup.string()
-        .email("Debe agregar un email válido")
-        .max(40)
-        .min(10)
-        .required("El campo Email es requerido"),
-      password: Yup.string().required("Password es requerido"),
-    }),
-  });
+
+const formik = useFormik({
+  initialValues: {
+    email: "",
+    password: "",
+  },
+
+  validationSchema: Yup.object({
+    email: Yup.string()
+      .email("Debe agregar un email válido")
+      .max(40)
+      .min(10)
+      .required("El campo Email es requerido"),
+    password: Yup.string().required("Password es requerido"),
+  }),
+
+  onSubmit: (values) => {
+    if (
+      values.email === "admin@gmail.com" &&
+      values.password === "123"
+    ) {
+      console.log("Inicio de sesión exitoso");
+      console.info("Correo y contraseña correctos, bienvenido admin.")
+    } else {
+      console.error(
+        "El correo y la contraseña están incorrectos."
+      );
+    }
+  },
+});
 
   return (
     <Box>
@@ -49,7 +65,7 @@ const Login = ({ darkMode }) => {
         }}
       >
         <Container maxWidth="sm">
-          <form>
+          <form onSubmit={formik.handleSubmit}> 
             <Box sx={{ my: 3 }}>
               <Typography
                 sx={{ color: darkMode ? "#564592" : "white" }}
