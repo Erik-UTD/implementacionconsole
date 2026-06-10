@@ -45,7 +45,7 @@ const formik = useFormik({
       console.info("Correo y contraseña correctos, bienvenido admin.")
     } else {
       console.error(
-        "El correo y la contraseña están incorrectos."
+        "El correo y la contraseña están incorrectos. Vuelve a intentarlo."
       );
     }
   },
